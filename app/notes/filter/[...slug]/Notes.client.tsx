@@ -1,33 +1,31 @@
 'use client';
 
-import { useState } from 'react';
-import { useDebounce } from 'use-debounce';
-import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { fetchNotes } from '@/lib/api';
-import { useParams } from 'next/navigation';
+import { useState } from "react";
+import { useDebounce } from "use-debounce";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { fetchNotes } from "@/lib/api";
 
-import NoteList from '@/components/NoteList/NoteList';
-import NoteModal from '@/components/Modal/Modal';
-import NoteForm from '@/components/NoteForm/NoteForm';
-import SearchBox from '@/components/SearchBox/SearchBox';
-import Pagination from '@/components/Pagination/Pagination';
+import NoteList from "@/components/NoteList/NoteList";
+import NoteModal from "@/components/Modal/Modal";
+import NoteForm from "@/components/NoteForm/NoteForm";
+import SearchBox from "@/components/SearchBox/SearchBox";
+import Pagination from "@/components/Pagination/Pagination";
 
-import css from './NotesPage.module.css';
+import css from "./NotesPage.module.css";
 
-export default function NotesClient() {
-  const params = useParams<{ slug: string[] }>();
+interface NotesClientProps {
+  tag: string;
+}
 
-  const selectedTag =
-    params.slug?.[0] === 'all' ? '' : params.slug?.[0] ?? '';
-
+export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm] = useDebounce(searchTerm, 500);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['notes', page, debouncedSearchTerm, selectedTag],
-    queryFn: () => fetchNotes(debouncedSearchTerm, page, selectedTag),
+    queryKey: ["notes", page, debouncedSearchTerm, tag],
+    queryFn: () => fetchNotes(debouncedSearchTerm, page, tag),
     placeholderData: keepPreviousData,
     staleTime: 5000,
   });

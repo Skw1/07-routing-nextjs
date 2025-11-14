@@ -1,19 +1,20 @@
-"use client";
+'use client';
 
-import { useParams, useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api";
-import css from "./NotePreviewClient.module.css";
-import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
-import Modal from "@/components/Modal/Modal";
+import { useRouter } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
+import { fetchNoteById } from '@/lib/api';
+import css from './NotePreviewClient.module.css';
+import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
+import Modal from '@/components/Modal/Modal';
 
-export default function NotePreview() {
-  const { id } = useParams<{ id: string }>();
+export default function NotePreview({ id }: { id: string }) {
   const router = useRouter();
-
-
-  const { data: note, isLoading, isError } = useQuery({
-    queryKey: ["note", id],
+  const {
+    data: note,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
