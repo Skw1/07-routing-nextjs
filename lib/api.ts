@@ -11,9 +11,30 @@ export interface NotesHttpResponse {
   totalPages: number;
 }
 
-export const fetchNotes = async (query: string, page: number): Promise<NotesHttpResponse> => {
+interface FetchNotesParams {
+  search: string;
+  page: number;
+  perPage: number;
+  tag?: string;
+}
+
+export const fetchNotes = async (
+  query: string,
+  page: number,
+  tag?: string
+): Promise<NotesHttpResponse> => {
+  const params: FetchNotesParams = {
+    search: query,
+    page,
+    perPage: 12,
+  };
+
+  if (tag) {
+    params.tag = tag;
+  }
+
   const { data } = await axios.get<NotesHttpResponse>(BASE_URL, {
-    params: { search: query, page, perPage: 12 },
+    params,
     headers: AUTH_HEADER,
   });
   return data;
